@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ message|default('Error') }} - Free Library{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="error-page">
+                <!-- Error Icon -->
+                <div class="mb-4">
+                    <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+                </div>
+                
+                <!-- Error Message -->
+                <h1 class="mb-3">Oops! Something went wrong</h1>
+                <p class="lead text-muted mb-4">{{ message|default('An unexpected error occurred') }}</p>
+                
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('home') }}" class="btn btn-primary">
+                        <i class="bi bi-house me-2"></i>Go to Homepage
+                    </a>
+                    <button onclick="window.history.back()" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left me-2"></i>Go Back
+                    </button>
+                    <a href="{{ url_for('categories') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-grid me-2"></i>Browse Books
+                    </a>
+                </div>
+                
+                <!-- Help Section -->
+                <div class="mt-5 p-4 bg-light rounded">
+                    <h5>Need Help?</h5>
+                    <p class="mb-3">Try one of these options:</p>
+                    
+                    <div class="row text-start">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="bi bi-search text-primary me-2"></i>
+                                    <a href="{{ url_for('search') }}">Search for books</a>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-grid text-primary me-2"></i>
+                                    <a href="{{ url_for('categories') }}">Browse categories</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="bi bi-house text-primary me-2"></i>
+                                    <a href="{{ url_for('home') }}">Return to homepage</a>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-arrow-clockwise text-primary me-2"></i>
+                                    <a href="javascript:location.reload()">Refresh the page</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Free Library Reminder -->
+                <div class="mt-4">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Remember:</strong> All books in our library are 100% free to access and read!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results{% if query %} for "{{ query }}"{% endif %} - Free Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Search Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    {% if query %}
+                        <h1>Search Results for "{{ query }}"</h1>
+                        <p class="text-muted">Found {{ books|length }} free books</p>
+                    {% else %}
+                        <h1>Search Free Books</h1>
+                        <p class="text-muted">Enter a search term to find free books</p>
+                    {% endif %}
+                </div>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-house me-1"></i>Back to Home
+                </a>
+            </div>
+            
+            <!-- Search Form -->
+            <form action="{{ url_for('search') }}" method="GET" class="mb-4">
+                <div class="input-group">
+                    <input type="text" class="form-control form-control-lg" name="q" 
+                           value="{{ query }}" placeholder="Search by title, author, or subject..." autocomplete="off">
+                    <button class="btn btn-primary btn-lg" type="submit">
+                        <i class="bi bi-search me-1"></i>Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if query %}
+        {% if books %}
+            <!-- Search Results -->
+            <div class="row">
+                {% for book in books %}
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="book-cover-container position-relative">
+                            {% if book.cover_url %}
+                                <img src="{{ book.cover_url }}" class="card-img-top book-cover" alt="{{ book.title }}">
+                            {% else %}
+                                <div class="card-img-top book-cover-placeholder d-flex align-items-center justify-content-center bg-light">
+                                    <i class="bi bi-book display-4 text-muted"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Free Badge -->
+                            <span class="badge bg-success position-absolute top-0 end-0 m-2">
+                                <i class="bi bi-check-circle-fill me-1"></i>FREE
+                            </span>
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title text-truncate" title="{{ book.title }}">{{ book.title }}</h6>
+                            
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-person me-1"></i>
+                                {% if book.authors %}
+                                    {{ book.authors[:2]|join(', ') }}
+                                    {% if book.authors|length > 2 %}
+                                        <span class="text-muted">+{{ book.authors|length - 2 }} more</span>
+                                    {% endif %}
+                                {% else %}
+                                    Unknown Author
+                                {% endif %}
+                            </p>
+                            
+                            {% if book.first_publish_year %}
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-calendar me-1"></i>{{ book.first_publish_year }}
+                            </p>
+                            {% endif %}
+                            
+                            {% if book.subjects %}
+                            <div class="mb-2">
+                                {% for subject in book.subjects[:2] %}
+                                    <span class="badge bg-light text-dark me-1">{{ subject }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            
+                            <div class="mt-auto">
+                                <a href="{{ url_for('book_details', book_key=book.key) }}" class="btn btn-primary btn-sm w-100">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Load More (placeholder for future pagination) -->
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Showing top {{ books|length }} results. Try refining your search for more specific results.
+                </p>
+            </div>
+        {% else %}
+            <!-- No Results -->
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-search display-1 text-muted"></i>
+                </div>
+                <h3>No books found for "{{ query }}"</h3>
+                <p class="text-muted mb-4">Try adjusting your search terms or browse our categories</p>
+                
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('categories') }}" class="btn btn-primary">
+                        <i class="bi bi-grid me-1"></i>Browse Categories
+                    </a>
+                    <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-house me-1"></i>Back to Home
+                    </a>
+                </div>
+                
+                <div class="mt-4">
+                    <p class="small text-muted">Search suggestions:</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="{{ url_for('search', q='fiction') }}" class="btn btn-outline-secondary btn-sm">Fiction</a>
+                        <a href="{{ url_for('search', q='science') }}" class="btn btn-outline-secondary btn-sm">Science</a>
+                        <a href="{{ url_for('search', q='history') }}" class="btn btn-outline-secondary btn-sm">History</a>
+                        <a href="{{ url_for('search', q='children') }}" class="btn btn-outline-secondary btn-sm">Children</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <!-- Empty Search State -->
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-search display-1 text-muted"></i>
+            </div>
+            <h3>Search Our Free Library</h3>
+            <p class="text-muted mb-4">Enter a book title, author name, or subject to get started</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="list-group">
+                        <div class="list-group-item bg-light">
+                            <strong>Search Examples:</strong>
+                        </div>
+                        <div class="list-group-item">
+                            <i class="bi bi-search me-2"></i>"Pride and Prejudice" - Find specific books
+                        </div>
+                        <div class="list-group-item">
+                            <i class="bi bi-person me-2"></i>"Jane Austen" - Find books by author
+                        </div>
+                        <div class="list-group-item">
+                            <i class="bi bi-tag me-2"></i>"Science Fiction" - Find books by genre
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

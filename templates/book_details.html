@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title|default('Book Details') }} - Free Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <!-- Book Cover and Actions -->
+        <div class="col-md-4 mb-4">
+            <div class="book-detail-cover text-center">
+                {% if book.covers %}
+                    <img src="https://covers.openlibrary.org/b/id/{{ book.covers[0] }}-L.jpg" 
+                         alt="{{ book.title }}" class="img-fluid rounded shadow">
+                {% else %}
+                    <div class="book-cover-placeholder-large bg-light rounded shadow d-flex align-items-center justify-content-center">
+                        <i class="bi bi-book display-1 text-muted"></i>
+                    </div>
+                {% endif %}
+                
+                <!-- Free Access Badge -->
+                <div class="mt-3">
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="bi bi-check-circle-fill me-2"></i>100% FREE ACCESS
+                    </span>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="mt-4 d-grid gap-2">
+                    {% if book.key %}
+                        <a href="https://openlibrary.org{{ book.key }}" target="_blank" class="btn btn-primary btn-lg">
+                            <i class="bi bi-book-half me-2"></i>Read Online FREE
+                        </a>
+                        <a href="https://openlibrary.org{{ book.key }}/borrow" target="_blank" class="btn btn-outline-primary">
+                            <i class="bi bi-download me-2"></i>Borrow/Download
+                        </a>
+                    {% endif %}
+                    
+                    <button class="btn btn-outline-secondary" onclick="window.history.back()">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Results
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Book Information -->
+        <div class="col-md-8">
+            <div class="book-info">
+                <h1 class="mb-3">{{ book.title|default('Unknown Title') }}</h1>
+                
+                <!-- Authors -->
+                {% if book.authors %}
+                <div class="mb-3">
+                    <h5 class="text-muted mb-2">
+                        <i class="bi bi-person-fill me-2"></i>Author{{ 's' if book.authors|length > 1 else '' }}:
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for author in book.authors %}
+                            {% if author.name %}
+                                <span class="badge bg-light text-dark fs-6">{{ author.name }}</span>
+                            {% elif author is string %}
+                                <span class="badge bg-light text-dark fs-6">{{ author }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Publication Info -->
+                <div class="row mb-4">
+                    {% if book.first_publish_date %}
+                    <div class="col-sm-6 mb-2">
+                        <strong><i class="bi bi-calendar me-2"></i>First Published:</strong>
+                        <span class="text-muted">{{ book.first_publish_date }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if book.publishers %}
+                    <div class="col-sm-6 mb-2">
+                        <strong><i class="bi bi-building me-2"></i>Publisher:</strong>
+                        <span class="text-muted">{{ book.publishers[0] }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if book.number_of_pages %}
+                    <div class="col-sm-6 mb-2">
+                        <strong><i class="bi bi-file-text me-2"></i>Pages:</strong>
+                        <span class="text-muted">{{ book.number_of_pages }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if book.isbn_13 or book.isbn_10 %}
+                    <div class="col-sm-6 mb-2">
+                        <strong><i class="bi bi-upc me-2"></i>ISBN:</strong>
+                        <span class="text-muted">
+                            {% if book.isbn_13 %}
+                                {{ book.isbn_13[0] }}
+                            {% elif book.isbn_10 %}
+                                {{ book.isbn_10[0] }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Description -->
+                {% if book.description %}
+                <div class="mb-4">
+                    <h5><i class="bi bi-info-circle me-2"></i>Description:</h5>
+                    <div class="book-description bg-light p-3 rounded">
+                        {% if book.description is string %}
+                            <p>{{ book.description }}</p>
+                        {% elif book.description.value %}
+                            <p>{{ book.description.value }}</p>
+                        {% else %}
+                            <p>{{ book.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Subjects/Tags -->
+                {% if book.subjects %}
+                <div class="mb-4">
+                    <h5><i class="bi bi-tags me-2"></i>Subjects & Topics:</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for subject in book.subjects[:10] %}
+                            <a href="{{ url_for('category_books', category=subject) }}" 
+                               class="badge bg-primary text-decoration-none">{{ subject }}</a>
+                        {% endfor %}
+                        {% if book.subjects|length > 10 %}
+                            <span class="badge bg-light text-dark">+{{ book.subjects|length - 10 }} more</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Links -->
+                {% if book.links %}
+                <div class="mb-4">
+                    <h5><i class="bi bi-link-45deg me-2"></i>Additional Resources:</h5>
+                    <div class="list-group">
+                        {% for link in book.links[:5] %}
+                            <a href="{{ link.url }}" target="_blank" class="list-group-item list-group-item-action">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>{{ link.title or link.url }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Free Access Notice -->
+                <div class="alert alert-success" role="alert">
+                    <h6 class="alert-heading">
+                        <i class="bi bi-check-circle-fill me-2"></i>Free Access Guaranteed
+                    </h6>
+                    <p class="mb-0">
+                        This book is completely free to read and download. No payment required, no subscription needed.
+                        Access provided through Open Library's public domain and freely available collection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Books Section (placeholder) -->
+    <div class="row mt-5">
+        <div class="col">
+            <h3><i class="bi bi-collection me-2"></i>Find More Free Books</h3>
+            <p class="text-muted">Discover more books in our free collection</p>
+            
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="{{ url_for('categories') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-grid me-2"></i>Browse All Categories
+                </a>
+                <a href="{{ url_for('search', q='fiction') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-book me-2"></i>Fiction Books
+                </a>
+                <a href="{{ url_for('search', q='science') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-lightbulb me-2"></i>Science Books
+                </a>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-house me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

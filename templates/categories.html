@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Free Book Categories - Free Library{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col text-center">
+            <h1 class="display-5 mb-3">
+                <i class="bi bi-grid-fill me-3"></i>Browse Free Book Categories
+            </h1>
+            <p class="lead text-muted">
+                Explore thousands of free books organized by genre and subject
+            </p>
+            <div class="free-badge bg-success text-white px-4 py-2 rounded-pill d-inline-block">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong>ALL CATEGORIES 100% FREE</strong>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Categories Grid -->
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="category-card">
+                <a href="{{ url_for('category_books', category=category) }}" 
+                   class="card h-100 text-decoration-none category-link">
+                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                        <!-- Category Icon -->
+                        <div class="category-icon mb-3">
+                            {% if category == 'Fiction' %}
+                                <i class="bi bi-book display-4 text-primary"></i>
+                            {% elif category == 'Science Fiction' %}
+                                <i class="bi bi-rocket display-4 text-info"></i>
+                            {% elif category == 'Mystery' %}
+                                <i class="bi bi-search display-4 text-warning"></i>
+                            {% elif category == 'Romance' %}
+                                <i class="bi bi-heart display-4 text-danger"></i>
+                            {% elif category == 'Biography' %}
+                                <i class="bi bi-person display-4 text-success"></i>
+                            {% elif category == 'History' %}
+                                <i class="bi bi-clock-history display-4 text-secondary"></i>
+                            {% elif category == 'Science' %}
+                                <i class="bi bi-lightbulb display-4 text-primary"></i>
+                            {% elif category == 'Philosophy' %}
+                                <i class="bi bi-brain display-4 text-purple"></i>
+                            {% elif category == 'Poetry' %}
+                                <i class="bi bi-chat-quote display-4 text-info"></i>
+                            {% elif category == 'Children' %}
+                                <i class="bi bi-balloon display-4 text-warning"></i>
+                            {% elif category == 'Fantasy' %}
+                                <i class="bi bi-magic display-4 text-success"></i>
+                            {% elif category == 'Horror' %}
+                                <i class="bi bi-ghost display-4 text-dark"></i>
+                            {% elif category == 'Adventure' %}
+                                <i class="bi bi-compass display-4 text-primary"></i>
+                            {% elif category == 'Drama' %}
+                                <i class="bi bi-masks-theater display-4 text-danger"></i>
+                            {% elif category == 'Comedy' %}
+                                <i class="bi bi-emoji-smile display-4 text-warning"></i>
+                            {% else %}
+                                <i class="bi bi-collection display-4 text-muted"></i>
+                            {% endif %}
+                        </div>
+                        
+                        <h5 class="card-title">{{ category }}</h5>
+                        
+                        <!-- Free Badge -->
+                        <span class="badge bg-success mt-2">
+                            <i class="bi bi-check-circle-fill me-1"></i>FREE
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Additional Info Section -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center">
+                <h3 class="mb-4">Why Our Categories Are Special</h3>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-item">
+                            <i class="bi bi-currency-dollar text-success display-6"></i>
+                            <h6 class="mt-2">100% Free</h6>
+                            <p class="small text-muted">Every book in every category is completely free</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-item">
+                            <i class="bi bi-collection text-primary display-6"></i>
+                            <h6 class="mt-2">Vast Selection</h6>
+                            <p class="small text-muted">Thousands of books across all genres and subjects</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-item">
+                            <i class="bi bi-arrow-clockwise text-info display-6"></i>
+                            <h6 class="mt-2">Always Updated</h6>
+                            <p class="small text-muted">Fresh content added regularly from Open Library</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="row mt-5">
+        <div class="col text-center">
+            <div class="bg-light rounded p-4">
+                <h4 class="mb-3">Can't Find What You're Looking For?</h4>
+                <p class="text-muted mb-4">Use our advanced search to find specific books, authors, or topics</p>
+                
+                <form action="{{ url_for('search') }}" method="GET" class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="q" 
+                                   placeholder="Search by title, author, or subject...">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-search me-1"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="mt-3">
+                    <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-house me-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
